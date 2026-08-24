@@ -46,9 +46,9 @@ router.get("/:id/announcements", stationAnnouncements);
 // POST /api/v1/stations/:id/announcements - Admin only
 router.post(
   "/:id/announcements",
+  requireAdmin,
   announcementValidation,
   validateRequest,
-  requireAdmin,
   createAnnouncementController
 );
 
