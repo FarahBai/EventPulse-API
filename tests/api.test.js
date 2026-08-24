@@ -17,7 +17,28 @@ describe("MetroSync Live API", () => {
     expect(response.statusCode).toBe(400);
   });
 
-    test("POST /api/v1/auth/login should return a token for valid credentials", async () => {
+  test("POST /api/v1/auth/login should reject invalid email", async () => {
+    const response = await request(app)
+      .post("/api/v1/auth/login")
+      .send({
+        email: "not-an-email",
+        password: "Admin123!",
+      });
+
+    expect(response.statusCode).toBe(400);
+  });
+
+  test("POST /api/v1/auth/login should reject missing password", async () => {
+    const response = await request(app)
+      .post("/api/v1/auth/login")
+      .send({
+        email: "admin@metrosync.com",
+      });
+
+    expect(response.statusCode).toBe(400);
+  });
+
+  test("POST /api/v1/auth/login should return a token for valid credentials", async () => {
     const response = await request(app)
       .post("/api/v1/auth/login")
       .send({
