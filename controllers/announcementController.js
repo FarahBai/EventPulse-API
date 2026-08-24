@@ -24,7 +24,7 @@ export async function createAnnouncementController(req, res, next) {
 
     // If socket.io is available, send announcement to users watching this station
     if (io) {
-      io.to(`station:${id}`).emit("newAnnouncement", announcement);
+      io.to(`station:${id}`).emit("announcement", announcement);
     }
 
     // Send success response
