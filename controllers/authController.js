@@ -1,17 +1,21 @@
+import { validationResult } from "express-validator";
 import { login } from "../services/authService.js";
 
 // Handle login requests
 export async function loginController(req, res, next) {
   try {
-    // Get email and password from request body
-    const { email, password } = req.body;
+    // Check validation results before authentication logic
+    const errors = validationResult(req);
 
-    // Check if both fields are provided
-    if (!email || !password) {
+    if (!errors.isEmpty()) {
       return res.status(400).json({
-        message: "Email and password are required",
+        message: "Validation failed",
+        errors: errors.array(),
       });
     }
+
+    // Get email and password from request body
+    const { email, password } = req.body;
 
     // Try to login with provided credentials
     const result = await login(email, password);
@@ -26,7 +30,7 @@ export async function loginController(req, res, next) {
     // Login successful, send back token and user info
     return res.status(200).json(result);
   } catch (err) {
-    // Pass any errors to error handler
+    // Pass errors to error handler
     next(err);
   }
 }

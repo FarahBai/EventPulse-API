@@ -11,6 +11,9 @@ const server = http.createServer(app);
 // Create Socket.IO server for real-time communication
 const io = new Server(server);
 
+// Make Socket.IO available to Express controllers
+app.set("io", io);
+
 // Set up all socket event listeners
 setupSockets(io);
 

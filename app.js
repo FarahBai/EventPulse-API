@@ -4,6 +4,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 import authRoutes from "./routes/authRoutes.js";
 import stationRoutes from "./routes/stationRoutes.js";
+import { errorHandler } from "./middleware/errorHandler.js";
 
 // Get current file and directory paths
 const __filename = fileURLToPath(import.meta.url);
@@ -33,9 +34,6 @@ app.get("/health", (req, res) => {
 });
 
 // Error handler
-app.use((err, req, res, next) => {
-  console.error(err);
-  res.status(500).json({ message: "Internal server error" });
-});
+app.use(errorHandler);
 
 export default app;

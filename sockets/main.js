@@ -9,35 +9,75 @@ export default function setupSockets(io) {
   io.on("connection", (socket) => {
     console.log("Socket connected:", socket.id);
 
-    // When user joins a station room
+    // When user joins or switches to a station
     socket.on("joinStation", (stationId) => {
-      // Add this socket to the station room
+      // Leave the previous station room if the user was already watching one
+      if (socket.currentStation) {
+        const previousStationId = socket.currentStation;
+        const previousRoom = `station:${previousStationId}`;
+
+        socket.leave(previousRoom);
+
+        const previousCount =
+          io.sockets.adapter.rooms.get(previousRoom)?.size || 0;
+
+        io.to(previousRoom).emit("presenceUpdate", {
+          stationId: previousStationId,
+          watchers: previousCount,
+        });
+      }
+
+      // Join the new station room
       const room = `station:${stationId}`;
       socket.join(room);
 
-      // Count how many people are watching this station
-      const watcherCount = io.sockets.adapter.rooms.get(room)?.size || 0;
+      // Remember which station this socket is watching
+      socket.currentStation = stationId;
 
-      // Tell everyone in the room how many watchers there are
-      io.to(room).emit("watcherCount", watcherCount);
+      // Count viewers in the new room
+      const viewerCount = io.sockets.adapter.rooms.get(room)?.size || 0;
+
+      // Send updated viewer count to everyone in the room
+      io.to(room).emit("presenceUpdate", {
+        stationId,
+        watchers: viewerCount,
+      });
     });
 
-    // When user leaves a station room
+    // When user explicitly leaves a station
     socket.on("leaveStation", (stationId) => {
       const room = `station:${stationId}`;
 
-      // Remove this socket from the station room
       socket.leave(room);
 
-      // Count remaining watchers
-      const watcherCount = io.sockets.adapter.rooms.get(room)?.size || 0;
+      if (socket.currentStation === stationId) {
+        socket.currentStation = null;
+      }
 
-      // Update everyone with new watcher count
-      io.to(room).emit("watcherCount", watcherCount);
+      const viewerCount =
+        io.sockets.adapter.rooms.get(room)?.size || 0;
+
+      io.to(room).emit("presenceUpdate", {
+        stationId,
+        watchers: viewerCount,
+      });
     });
 
     // When socket disconnects
     socket.on("disconnect", () => {
+      if (socket.currentStation) {
+        const stationId = socket.currentStation;
+        const room = `station:${stationId}`;
+
+        const viewerCount =
+          io.sockets.adapter.rooms.get(room)?.size || 0;
+
+        io.to(room).emit("presenceUpdate", {
+          stationId,
+          watchers: viewerCount,
+        });
+      }
+
       console.log("Socket disconnected:", socket.id);
     });
   });
