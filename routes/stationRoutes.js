@@ -13,7 +13,8 @@ const router = express.Router();
 // Validate announcement input
 const announcementValidation = [
   param("id")
-    .isMongoId()
+    .trim()
+    .notEmpty()
     .withMessage("Invalid station ID."),
   body("text")
     .trim()

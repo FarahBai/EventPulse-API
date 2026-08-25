@@ -1,0 +1,660 @@
+{
+  "info": {
+    "_postman_id": "f4a4d837-ac76-4f2c-85eb-06cf5592ffd9",
+    "name": "MetroSync Live API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "56219143"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "GET Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/health",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "health"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "GET Health",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/health",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "health"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "x-powered-by",
+                  "value": "Express"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "content-length",
+                  "value": "15"
+                },
+                {
+                  "key": "etag",
+                  "value": "W/\"f-VaSQ4oDUiZblZNAEkkN+sX+q3Sg\""
+                },
+                {
+                  "key": "date",
+                  "value": "Mon, 24 Aug 2026 23:38:14 GMT"
+                },
+                {
+                  "key": "connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "keep-alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"ok\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"admin@metrosync.com\",\r\n  \"password\": \"Admin123!\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/v1/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Valid Admin Login",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"email\": \"admin@metrosync.com\",\r\n  \"password\": \"Admin123!\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/api/v1/auth/login",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "login"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "x-powered-by",
+                  "value": "Express"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "x-ratelimit-limit",
+                  "value": "10"
+                },
+                {
+                  "key": "x-ratelimit-remaining",
+                  "value": "9"
+                },
+                {
+                  "key": "date",
+                  "value": "Mon, 24 Aug 2026 23:39:21 GMT"
+                },
+                {
+                  "key": "x-ratelimit-reset",
+                  "value": "1787615662"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "content-length",
+                  "value": "253"
+                },
+                {
+                  "key": "etag",
+                  "value": "W/\"fd-saGFmL5JVXsA5A1OBX7MH8dINHg\""
+                },
+                {
+                  "key": "connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "keep-alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2YTgzN2U1YTg2YjZiMjUxOWE5ZDUxYzEiLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3ODc2MTQ3NjEsImV4cCI6MTc4NzYyMTk2MX0.dRqJvYl3z0VsDkE93Be5ojtf_hBz3oGp7U1qO_Ohuyo\",\n  \"role\": \"admin\",\n  \"email\": \"admin@metrosync.com\"\n}"
+            },
+            {
+              "name": "Invalid Email - 400",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"email\": \"not-an-email\",\r\n  \"password\": \"Admin123!\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/api/v1/auth/login",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "login"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "x-powered-by",
+                  "value": "Express"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "x-ratelimit-limit",
+                  "value": "10"
+                },
+                {
+                  "key": "x-ratelimit-remaining",
+                  "value": "8"
+                },
+                {
+                  "key": "date",
+                  "value": "Mon, 24 Aug 2026 23:46:09 GMT"
+                },
+                {
+                  "key": "x-ratelimit-reset",
+                  "value": "1787615662"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "content-length",
+                  "value": "150"
+                },
+                {
+                  "key": "etag",
+                  "value": "W/\"96-KEu3Q0YW2vgpHerjxwibksFtkM8\""
+                },
+                {
+                  "key": "connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "keep-alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Validation failed\",\n  \"errors\": [\n    {\n      \"type\": \"field\",\n      \"value\": \"not-an-email\",\n      \"msg\": \"A valid email is required.\",\n      \"path\": \"email\",\n      \"location\": \"body\"\n    }\n  ]\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Stations",
+      "item": [
+        {
+          "name": "All Stations",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/v1/stations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "v1",
+                "stations"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "All Stations Success",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/api/v1/stations",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "v1",
+                    "stations"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "x-powered-by",
+                  "value": "Express"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "content-length",
+                  "value": "1226"
+                },
+                {
+                  "key": "etag",
+                  "value": "W/\"4ca-MgXGRpOs8FYfdkV4dgMeDS1Ufrc\""
+                },
+                {
+                  "key": "date",
+                  "value": "Mon, 24 Aug 2026 23:49:21 GMT"
+                },
+                {
+                  "key": "connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "keep-alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"_id\": \"6a837b8425e46ec341e8ad64\",\n    \"id\": \"helwan\",\n    \"__v\": 0,\n    \"createdAt\": \"2026-08-17T21:22:11.911Z\",\n    \"line\": 1,\n    \"name\": \"Helwan\",\n    \"order\": 0,\n    \"updatedAt\": \"2026-08-17T21:22:11.912Z\"\n  },\n  {\n    \"_id\": \"6a837b8425e46ec341e8ad65\",\n    \"id\": \"ain-helwan\",\n    \"__v\": 0,\n    \"createdAt\": \"2026-08-17T21:22:11.915Z\",\n    \"line\": 1,\n    \"name\": \"Ain Helwan\",\n    \"order\": 1,\n    \"updatedAt\": \"2026-08-17T21:22:11.915Z\"\n  },\n  {\n    \"_id\": \"6a837b8425e46ec341e8ad66\",\n    \"id\": \"hadayek-helwan\",\n    \"__v\": 0,\n    \"createdAt\": \"2026-08-17T21:22:11.916Z\",\n    \"line\": 1,\n    \"name\": \"Hadayek Helwan\",\n    \"order\": 2,\n    \"updatedAt\": \"2026-08-17T21:22:11.916Z\"\n  },\n  {\n    \"_id\": \"6a837b8425e46ec341e8ad67\",\n    \"id\": \"maadi\",\n    \"__v\": 0,\n    \"createdAt\": \"2026-08-17T21:22:11.916Z\",\n    \"line\": 1,\n    \"name\": \"Maadi\",\n    \"order\": 10,\n    \"updatedAt\": \"2026-08-17T21:22:11.916Z\"\n  },\n  {\n    \"_id\": \"6a837b8425e46ec341e8ad68\",\n    \"id\": \"sadat\",\n    \"__v\": 0,\n    \"createdAt\": \"2026-08-17T21:22:11.916Z\",\n    \"line\": 1,\n    \"name\": \"Sadat\",\n    \"order\": 20,\n    \"updatedAt\": \"2026-08-17T21:22:11.917Z\"\n  },\n  {\n    \"_id\": \"6a837b8425e46ec341e8ad69\",\n    \"id\": \"shohadaa\",\n    \"__v\": 0,\n    \"createdAt\": \"2026-08-17T21:22:11.917Z\",\n    \"line\": 1,\n    \"name\": \"El-Shohadaa\",\n    \"order\": 25,\n    \"updatedAt\": \"2026-08-17T21:22:11.917Z\"\n  },\n  {\n    \"_id\": \"6a837b8425e46ec341e8ad6a\",\n    \"id\": \"new-marg\",\n    \"__v\": 0,\n    \"createdAt\": \"2026-08-17T21:22:11.917Z\",\n    \"line\": 1,\n    \"name\": \"New Marg\",\n    \"order\": 35,\n    \"updatedAt\": \"2026-08-17T21:22:11.917Z\"\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Station Announcements",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/v1/stations/helwan/announcements",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "v1",
+                "stations",
+                "helwan",
+                "announcements"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Station Announcements Success",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/api/v1/stations/helwan/announcements",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "v1",
+                    "stations",
+                    "helwan",
+                    "announcements"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "x-powered-by",
+                  "value": "Express"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "content-length",
+                  "value": "149"
+                },
+                {
+                  "key": "etag",
+                  "value": "W/\"95-B8rsAYh1+cTukROC+PirhNaQW2g\""
+                },
+                {
+                  "key": "date",
+                  "value": "Mon, 24 Aug 2026 23:50:00 GMT"
+                },
+                {
+                  "key": "connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "keep-alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"_id\": \"6a83818086b6b2519a9d51c8\",\n    \"stationId\": \"helwan\",\n    \"text\": \"Train service is currently delayed.\",\n    \"createdAt\": \"2026-08-17T21:47:44.602Z\",\n    \"__v\": 0\n  }\n]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Announcements",
+      "item": [
+        {
+          "name": "Create Announcement",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_0q9z}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"text\": \"Train service is currently delayed.\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/v1/stations/helwan/announcements",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "v1",
+                "stations",
+                "helwan",
+                "announcements"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "401 - Unauthorized Create Announcement",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"text\": \"The train service is currently delayed.\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/api/v1/stations/helwan/announcements",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "v1",
+                    "stations",
+                    "helwan",
+                    "announcements"
+                  ]
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "x-powered-by",
+                  "value": "Express"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "content-length",
+                  "value": "42"
+                },
+                {
+                  "key": "etag",
+                  "value": "W/\"2a-39nTrzBhvJ2qtIVuSwBBKwGwbhg\""
+                },
+                {
+                  "key": "date",
+                  "value": "Tue, 25 Aug 2026 00:05:05 GMT"
+                },
+                {
+                  "key": "connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "keep-alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Authorization token required\"\n}"
+            },
+            {
+              "name": "Admin Create Announcement Success",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"text\": \"The train service is currently delayed.\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/api/v1/stations/maadi/announcements",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "api",
+                    "v1",
+                    "stations",
+                    "maadi",
+                    "announcements"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "x-powered-by",
+                  "value": "Express"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "content-length",
+                  "value": "213"
+                },
+                {
+                  "key": "etag",
+                  "value": "W/\"d5-IYgVjxJzM/AyTaJ8vPsN6FLxmYA\""
+                },
+                {
+                  "key": "date",
+                  "value": "Tue, 25 Aug 2026 00:12:55 GMT"
+                },
+                {
+                  "key": "connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "keep-alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Announcement created successfully\",\n  \"announcement\": {\n    \"stationId\": \"maadi\",\n    \"text\": \"The train service is currently delayed.\",\n    \"_id\": \"6a8cde076327f2176741ecc8\",\n    \"createdAt\": \"2026-08-25T00:12:55.395Z\",\n    \"__v\": 0\n  }\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "json_web_token_0q9z",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_17y9",
+      "secret": true
+    }
+  ]
+}
